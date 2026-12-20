@@ -1,0 +1,1227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MathMaster | CBSE Maths Practice Classes 2–8</title>
+<meta name="description" content="Practise CBSE and NCERT-style maths questions for Classes 2 to 8. Take quizzes, learn with explanations and track progress.">
+
+<style>
+:root {
+  --primary: #635bdb;
+  --primary-dark: #4941b9;
+  --light: #f4f5ff;
+  --ink: #20243a;
+  --muted: #747b91;
+  --green: #168653;
+  --red: #d74747;
+  --border: #e8e9f1;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, Arial, sans-serif;
+  background: #f6f7fc;
+  color: var(--ink);
+}
+
+button, select { font: inherit; }
+
+header {
+  height: 72px;
+  background: white;
+  padding: 0 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 12px #2221;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  color: var(--primary);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo span { color: #ffae42; }
+
+nav { display: flex; gap: 22px; }
+
+nav a {
+  text-decoration: none;
+  color: #51576c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+nav a:hover { color: var(--primary); }
+
+.hero {
+  background: linear-gradient(120deg,#5145cd,#3989ed);
+  color: white;
+  padding: 55px 6%;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(28px,5vw,43px);
+  margin-bottom: 13px;
+}
+
+.hero p { line-height: 1.7; opacity: .94; }
+
+.hero-tag {
+  display: inline-block;
+  background: #ffffff25;
+  padding: 7px 15px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+  font-size: 13px;
+}
+
+.container {
+  width: 92%;
+  max-width: 1120px;
+  margin: 35px auto;
+}
+
+.section-heading {
+  font-size: 23px;
+  margin-bottom: 17px;
+}
+
+.muted { color: var(--muted); font-size: 14px; }
+
+.grades {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 12px;
+}
+
+.grade {
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 13px;
+  padding: 17px 5px;
+  cursor: pointer;
+  color: var(--ink);
+  transition: .2s;
+}
+
+.grade strong {
+  display: block;
+  font-size: 23px;
+  color: var(--primary);
+  margin-bottom: 5px;
+}
+
+.grade small { color: var(--muted); }
+
+.grade:hover, .grade.active {
+  border-color: var(--primary);
+  background: #f0efff;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat {
+  background: white;
+  border-radius: 14px;
+  padding: 20px;
+  border: 1px solid var(--border);
+}
+
+.stat .number {
+  color: var(--primary);
+  font-size: 27px;
+  font-weight: 800;
+  margin: 10px 0 4px;
+}
+
+.panel {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 25px;
+  margin-bottom: 22px;
+  box-shadow: 0 4px 20px #25254a08;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 20px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+}
+
+.btn {
+  padding: 13px 19px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.btn:hover { background: var(--primary-dark); }
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.btn.secondary {
+  color: var(--primary);
+  background: #efefff;
+}
+
+.btn.full { width: 100%; margin-top: 20px; }
+
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 15px;
+}
+
+.progress {
+  height: 9px;
+  background: #ededf5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg,#6256d8,#3e9cf0);
+  width: 0%;
+  transition: .3s;
+}
+
+.question {
+  font-size: 22px;
+  line-height: 1.55;
+  margin: 15px 0 22px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option {
+  border: 2px solid var(--border);
+  background: white;
+  padding: 15px;
+  border-radius: 11px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--ink);
+  transition: .15s;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: #f5f4ff;
+}
+
+.option.correct {
+  border-color: var(--green);
+  background: #e9f8ef;
+  color: #116a40;
+}
+
+.option.wrong {
+  border-color: var(--red);
+  background: #fff0f0;
+  color: #a52e2e;
+}
+
+.option:disabled { cursor: default; }
+
+.feedback {
+  padding: 17px;
+  background: #f2f3ff;
+  border-radius: 11px;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+.feedback.good {
+  background: #eaf8ef;
+  color: #176c42;
+}
+
+.feedback.bad {
+  background: #fff0f0;
+  color: #a52e2e;
+}
+
+.hidden { display: none !important; }
+
+.quiz-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.quiz-actions .btn { flex: 1; }
+
+.result {
+  text-align: center;
+  padding: 20px 5px;
+}
+
+.result .emoji { font-size: 55px; }
+
+.result h2 { margin: 15px 0; }
+
+.result-score {
+  font-size: 39px;
+  color: var(--primary);
+  font-weight: 800;
+  margin: 15px 0;
+}
+
+.ad-space {
+  background: #eceef5;
+  border: 1px dashed #c6c9d7;
+  color: #777d91;
+  text-align: center;
+  border-radius: 12px;
+  padding: 30px;
+  font-size: 13px;
+  margin: 25px 0;
+}
+
+.history-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+footer {
+  background: #20243a;
+  color: white;
+  padding: 35px 6%;
+  text-align: center;
+  line-height: 2;
+}
+
+footer a { color: white; margin: 0 8px; }
+
+@media(max-width:750px) {
+  .grades { grid-template-columns: repeat(4,1fr); }
+  .controls { grid-template-columns: 1fr; }
+  nav { gap: 10px; }
+  nav a { font-size: 12px; }
+}
+
+@media(max-width:480px) {
+  header { padding: 0 4%; }
+  .logo { font-size: 19px; }
+  nav a { font-size: 11px; }
+  .dashboard { grid-template-columns: 1fr 1fr; }
+  .dashboard .stat:last-child { grid-column: span 2; }
+  .options { grid-template-columns: 1fr; }
+  .panel { padding: 17px; }
+  .question { font-size: 19px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">📚 Math<span>Master</span></div>
+  <nav>
+    <a href="#grades">Classes</a>
+    <a href="#practice">Practice</a>
+    <a href="#progress">Progress</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">CBSE / NCERT STYLE • CLASSES 2–8</div>
+  <h1>Maths Made Easy & Fun! 🎯</h1>
+  <p>Practise every day. Understand every concept.<br>
+  Become confident in Mathematics!</p>
+</section>
+
+<main class="container">
+
+  <section id="grades">
+    <h2 class="section-heading">Choose Your Class 🎓</h2>
+    <p class="muted">Select your school class to begin.</p>
+    <div class="grades" id="gradeButtons" style="margin-top:18px"></div>
+  </section>
+
+  <section class="dashboard">
+    <div class="stat">
+      <div class="muted">Questions attempted</div>
+      <div class="number" id="totalAttempted">0</div>
+      <div class="muted">All-time practice</div>
+    </div>
+    <div class="stat">
+      <div class="muted">Correct answers</div>
+      <div class="number" id="totalCorrect">0</div>
+      <div class="muted">Questions solved</div>
+    </div>
+    <div class="stat">
+      <div class="muted">Accuracy</div>
+      <div class="number" id="accuracy">0%</div>
+      <div class="muted">Overall performance</div>
+    </div>
+  </section>
+
+  <section class="panel" id="practice">
+    <h2 class="section-heading">🧠 Practice Mathematics</h2>
+    <p class="muted">Customize your practice session.</p>
+
+    <div class="controls">
+      <div>
+        <label for="topic">Select topic</label>
+        <select id="topic"></select>
+      </div>
+      <div>
+        <label for="difficulty">Difficulty level</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium" selected>Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+      </div>
+      <div>
+        <label for="questionCount">Number of questions</label>
+        <select id="questionCount">
+          <option value="5">5 Questions</option>
+          <option value="10" selected>10 Questions</option>
+          <option value="15">15 Questions</option>
+          <option value="20">20 Questions</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn full" id="startButton">Start Practice 🚀</button>
+  </section>
+
+  <section class="panel hidden" id="quizPanel">
+
+    <div class="quiz-top">
+      <span id="questionCounter">Question 1 / 10</span>
+      <span id="timer">⏱ 05:00</span>
+      <span id="liveScore">Score: 0</span>
+    </div>
+
+    <div class="progress">
+      <div class="progress-fill" id="progressBar"></div>
+    </div>
+
+    <div class="muted" id="topicLabel"></div>
+    <h2 class="question" id="questionText"></h2>
+
+    <div class="options" id="options"></div>
+
+    <div class="feedback hidden" id="feedback"></div>
+
+    <div class="quiz-actions">
+      <button class="btn secondary" id="quitButton">End quiz</button>
+      <button class="btn hidden" id="nextButton">Next question →</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="resultPanel">
+    <div class="result">
+      <div class="emoji" id="resultEmoji">🏆</div>
+      <h2>Practice Completed!</h2>
+      <p class="muted" id="resultMessage"></p>
+      <div class="result-score" id="resultScore">8 / 10</div>
+      <p id="resultAccuracy"></p>
+      <button class="btn full" id="retryButton">Practise Again</button>
+      <button class="btn secondary full" id="homeButton">Back to dashboard</button>
+    </div>
+  </section>
+
+  <div class="ad-space">
+    Advertisement space — monetization can be added after approval.
+  </div>
+
+  <section class="panel" id="progress">
+    <h2 class="section-heading">📈 Parent's Progress Overview</h2>
+    <p class="muted">Recent quiz results saved on this device.</p>
+    <div id="history" style="margin-top:15px">
+      No practice sessions yet.
+    </div>
+    <button class="btn secondary" id="clearHistory"
+      style="margin-top:18px;width:auto">
+      Clear local history
+    </button>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-heading">Why MathMaster?</h2>
+    <p class="muted" style="line-height:2">
+      MathMaster provides original mathematics practice questions
+      inspired by common CBSE and NCERT learning topics.
+      Students can practise different difficulty levels, understand
+      explanations and monitor their progress.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <h2>📚 MathMaster</h2>
+  <p>Learn Maths. Build Confidence. Achieve More.</p>
+  <p>© 2026 MathMaster. All Rights Reserved.</p>
+  <p>
+    <a href="#about">About</a>
+    <a href="#practice">Practice</a>
+    <a href="#progress">Progress</a>
+  </p>
+  <p style="font-size:12px;opacity:.7">
+    Independent educational practice website. Not affiliated with NCERT.
+  </p>
+</footer>
+
+<script>
+
+// ======================================
+// 1. GRADE AND TOPIC DATABASE
+// ======================================
+
+const curriculum = {
+  2: [
+    ["Addition","addition"],
+    ["Subtraction","subtraction"],
+    ["Multiplication","multiplication"],
+    ["Shapes","shapes"]
+  ],
+  3: [
+    ["Multiplication","multiplication"],
+    ["Division","division"],
+    ["Fractions","fractions"],
+    ["Measurement","measurement"]
+  ],
+  4: [
+    ["Large Numbers","addition"],
+    ["Fractions","fractions"],
+    ["Geometry","geometry"],
+    ["Multiplication","multiplication"]
+  ],
+  5: [
+    ["Decimals","decimals"],
+    ["Percentage","percentage"],
+    ["Area and Perimeter","area"],
+    ["Fractions","fractions"]
+  ],
+  6: [
+    ["Integers","integers"],
+    ["Algebra","algebra"],
+    ["Ratio","ratio"],
+    ["Fractions","fractions"]
+  ],
+  7: [
+    ["Rational Numbers","rational"],
+    ["Linear Equations","algebra"],
+    ["Percentage","percentage"],
+    ["Geometry","geometry"]
+  ],
+  8: [
+    ["Linear Equations","algebra"],
+    ["Exponents","exponents"],
+    ["Squares and Roots","roots"],
+    ["Mensuration","volume"]
+  ]
+};
+
+// ======================================
+// 2. HELPER FUNCTIONS
+// ======================================
+
+function randomInt(min,max) {
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function shuffle(array) {
+  return array.sort(() => Math.random() - 0.5);
+}
+
+function money(n) {
+  return Number(n.toFixed(2)).toString();
+}
+
+function question(q,answer,explanation,wrongAnswers) {
+  const correct = String(answer);
+  const wrong = [...new Set(
+    wrongAnswers.map(String).filter(x => x !== correct)
+  )].slice(0,3);
+
+  let candidate = 1;
+  while(wrong.length < 3) {
+    const alternative = String(Number(answer) + candidate);
+    if(alternative !== correct && !wrong.includes(alternative)) {
+      wrong.push(alternative);
+    }
+    candidate++;
+  }
+
+  return {
+    q,
+    answer:correct,
+    explanation,
+    options:shuffle([correct,...wrong])
+  };
+}
+
+// ======================================
+// 3. QUESTION GENERATOR
+// ======================================
+
+function generateQuestion(type,difficulty) {
+
+  const multiplier = {
+    easy:1,
+    medium:2,
+    hard:4
+  }[difficulty];
+
+  let a,b,answer,q,explanation;
+
+  switch(type) {
+
+    case "addition":
+      a = randomInt(10,1000*multiplier);
+      b = randomInt(10,500*multiplier);
+      answer = a+b;
+      return question(
+        `What is ${a} + ${b}?`,
+        answer,
+        `Add the two numbers: ${a} + ${b} = ${answer}.`,
+        [answer+10,answer-10,answer+5]
+      );
+
+    case "subtraction":
+      a = randomInt(100,1000*multiplier);
+      b = randomInt(1,a);
+      answer = a-b;
+      return question(
+        `Calculate ${a} − ${b}.`,
+        answer,
+        `Subtract ${b} from ${a}: ${a} − ${b} = ${answer}.`,
+        [answer+5,answer-5,answer+10]
+      );
+
+    case "multiplication":
+      a = randomInt(2,12*multiplier);
+      b = randomInt(2,12);
+      answer = a*b;
+      return question(
+        `What is ${a} × ${b}?`,
+        answer,
+        `${a} multiplied by ${b} equals ${answer}.`,
+        [answer+a,answer-b,answer+10]
+      );
+
+    case "division":
+      b = randomInt(2,12);
+      answer = randomInt(2,20*multiplier);
+      a = b*answer;
+      return question(
+        `Calculate ${a} ÷ ${b}.`,
+        answer,
+        `${b} × ${answer} = ${a}, so the answer is ${answer}.`,
+        [answer+1,answer-1,answer+2]
+      );
+
+    case "fractions":
+      b = randomInt(3,12);
+      a = randomInt(1,b-1);
+      let c = randomInt(1,b-1);
+      answer = a+c;
+      q = `Calculate ${a}/${b} + ${c}/${b}.`;
+      return question(
+        q,
+        `${answer}/${b}`,
+        `The denominators are the same. Add the numerators: ${a} + ${c} = ${answer}. The result is ${answer}/${b}.`,
+        [`${answer+1}/${b}`,`${answer-1}/${b}`,`${a+c+2}/${b}`]
+      );
+
+    case "decimals":
+      a = randomInt(10,100*multiplier)/10;
+      b = randomInt(10,100)/10;
+      answer = Number((a+b).toFixed(1));
+      return question(
+        `Calculate ${a.toFixed(1)} + ${b.toFixed(1)}.`,
+        answer,
+        `Align the decimal points and add: ${a.toFixed(1)} + ${b.toFixed(1)} = ${answer.toFixed(1)}.`,
+        [answer+1,answer-1,answer+0.5]
+      );
+
+    case "percentage":
+      b = [10,20,25,50][randomInt(0,3)];
+      a = randomInt(2,20)*5*multiplier;
+      answer = a*b/100;
+      return question(
+        `What is ${b}% of ${a}?`,
+        answer,
+        `${a} × ${b}/100 = ${answer}.`,
+        [answer+5,answer-5,answer+10]
+      );
+
+    case "integers":
+      a = randomInt(-20*multiplier,20*multiplier);
+      b = randomInt(-15,15);
+      answer = a+b;
+      return question(
+        `Calculate (${a}) + (${b}).`,
+        answer,
+        `Add the signed integers: ${a} + (${b}) = ${answer}.`,
+        [answer+2,answer-2,answer+5]
+      );
+
+    case "algebra":
+      a = randomInt(2,12*multiplier);
+      b = randomInt(2,20);
+      answer = a;
+      q = `Solve for x: ${a}x + ${b} = ${a*a+b}.`;
+      return question(
+        q,
+        answer,
+        `Subtract ${b} from both sides: ${a}x = ${a*a}. Divide by ${a}. Therefore x = ${answer}.`,
+        [answer+1,answer-1,answer+2]
+      );
+
+    case "ratio":
+      a = randomInt(2,10);
+      b = randomInt(2,10);
+      return question(
+        `Simplify the ratio ${a*3}:${b*3}.`,
+        `${a}:${b}`,
+        `Divide both terms by 3: ${a*3} ÷ 3 = ${a} and ${b*3} ÷ 3 = ${b}.`,
+        [`${a+1}:${b}`,`${a}:${b+1}`,`${b}:${a}`]
+      );
+
+    case "rational":
+      a = randomInt(1,8);
+      b = randomInt(1,8);
+      return question(
+        `Calculate ${a}/10 + ${b}/10.`,
+        `${a+b}/10`,
+        `The denominators are equal. Add the numerators: ${a} + ${b} = ${a+b}.`,
+        [`${a+b+1}/10`,`${a+b-1}/10`,`${a+b+2}/10`]
+      );
+
+    case "exponents":
+      a = randomInt(2,5);
+      b = randomInt(2,4);
+      answer = Math.pow(a,b);
+      return question(
+        `What is ${a} to the power ${b}?`,
+        answer,
+        `${a}^${b} means multiplying ${a} by itself ${b} times. The result is ${answer}.`,
+        [answer+2,answer-2,answer+5]
+      );
+
+    case "roots":
+      a = randomInt(2,15*multiplier);
+      answer = a*a;
+      return question(
+        `What is the square root of ${answer}?`,
+        a,
+        `Because ${a} × ${a} = ${answer}, the square root is ${a}.`,
+        [a+1,a-1,a+2]
+      );
+
+    case "area":
+      a = randomInt(3,15*multiplier);
+      b = randomInt(3,12);
+      answer = a*b;
+      return question(
+        `Find the area of a rectangle with length ${a} cm and width ${b} cm.`,
+        `${answer} cm²`,
+        `Area = length × width = ${a} × ${b} = ${answer} cm².`,
+        [`${answer+5} cm²`,`${answer-2} cm²`,`${a+b} cm²`]
+      );
+
+    case "geometry":
+      a = randomInt(3,8);
+      const names = {
+        3:"triangle",4:"quadrilateral",5:"pentagon",
+        6:"hexagon",7:"heptagon",8:"octagon"
+      };
+      return question(
+        `How many sides does a ${names[a]} have?`,
+        a,
+        `A ${names[a]} has ${a} sides.`,
+        [a+1,a-1,a+2]
+      );
+
+    case "shapes":
+      a = randomInt(3,4);
+      return question(
+        `How many corners does a ${a===3?"triangle":"square"} have?`,
+        a,
+        `A ${a===3?"triangle":"square"} has ${a} corners (vertices).`,
+        [a+1,a+2,a+3]
+      );
+
+    case "measurement":
+      a = randomInt(2,15)*100;
+      return question(
+        `Convert ${a} centimetres into metres.`,
+        `${a/100} m`,
+        `100 centimetres = 1 metre. Therefore ${a} ÷ 100 = ${a/100} m.`,
+        [`${a/10} m`,`${a/1000} m`,`${a/50} m`]
+      );
+
+    case "volume":
+      a = randomInt(2,10);
+      b = randomInt(2,10);
+      const c = randomInt(2,8);
+      answer = a*b*c;
+      return question(
+        `Find the volume of a cuboid of dimensions ${a} cm × ${b} cm × ${c} cm.`,
+        `${answer} cm³`,
+        `Volume = length × breadth × height = ${a} × ${b} × ${c} = ${answer} cm³.`,
+        [`${answer+10} cm³`,`${answer-5} cm³`,`${a*b} cm³`]
+      );
+
+    default:
+      return question("What is 5 + 5?",10,"5 + 5 = 10.",[8,9,11]);
+  }
+}
+
+// ======================================
+// 4. WEBSITE STATE
+// ======================================
+
+let selectedGrade = 2;
+let quizQuestions = [];
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+let timerInterval = null;
+let secondsLeft = 300;
+let sessionCorrect = 0;
+let sessionAttempted = 0;
+
+function getHistory() {
+  try {
+    return JSON.parse(localStorage.getItem("mathMasterHistory") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function saveHistory(item) {
+  const history = getHistory();
+  history.unshift(item);
+  localStorage.setItem(
+    "mathMasterHistory",
+    JSON.stringify(history.slice(0,20))
+  );
+}
+
+// ======================================
+// 5. GRADE SELECTION
+// ======================================
+
+function renderGrades() {
+  const container = document.getElementById("gradeButtons");
+  container.innerHTML = "";
+
+  for(let i=2;i<=8;i++) {
+    const button = document.createElement("button");
+    button.className = "grade" + (i===selectedGrade?" active":"");
+    button.innerHTML = `<strong>${i}</strong><small>Class</small>`;
+
+    button.onclick = () => {
+      selectedGrade = i;
+      renderGrades();
+      updateTopics();
+      stopTimer();
+      document.getElementById("quizPanel").classList.add("hidden");
+      document.getElementById("resultPanel").classList.add("hidden");
+    };
+
+    container.appendChild(button);
+  }
+}
+
+// ======================================
+// 6. TOPIC SELECTION
+// ======================================
+
+function updateTopics() {
+  const select = document.getElementById("topic");
+  select.innerHTML = "";
+
+  const all = document.createElement("option");
+  all.value = "all";
+  all.textContent = "All Topics";
+  select.appendChild(all);
+
+  curriculum[selectedGrade].forEach(([name,type]) => {
+    const option = document.createElement("option");
+    option.value = type;
+    option.textContent = name;
+    select.appendChild(option);
+  });
+}
+
+// ======================================
+// 7. START QUIZ
+// ======================================
+
+function startQuiz() {
+  stopTimer();
+
+  const topic = document.getElementById("topic").value;
+  const difficulty = document.getElementById("difficulty").value;
+  const count = Number(document.getElementById("questionCount").value);
+
+  const available = curriculum[selectedGrade].filter(
+    ([name,type]) => topic==="all" || type===topic
+  );
+
+  quizQuestions = [];
+
+  for(let i=0;i<count;i++) {
+    const selected = available[i % available.length];
+    quizQuestions.push({
+      topic:selected[0],
+      ...generateQuestion(selected[1],difficulty)
+    });
+  }
+
+  quizQuestions = shuffle(quizQuestions);
+
+  questionIndex = 0;
+  score = 0;
+  sessionCorrect = 0;
+  sessionAttempted = 0;
+  secondsLeft = count * 30;
+
+  document.getElementById("quizPanel").classList.remove("hidden");
+  document.getElementById("resultPanel").classList.add("hidden");
+
+  document.getElementById("practice").scrollIntoView({
+    behavior:"smooth"
+  });
+
+  showQuestion();
+  startTimer();
+}
+
+// ======================================
+// 8. QUESTION DISPLAY
+// ======================================
+
+function showQuestion() {
+  if(questionIndex>=quizQuestions.length) {
+    finishQuiz();
+    return;
+  }
+
+  answered = false;
+
+  const q = quizQuestions[questionIndex];
+
+  document.getElementById("questionCounter").textContent =
+    `Question ${questionIndex+1} / ${quizQuestions.length}`;
+
+  document.getElementById("liveScore").textContent =
+    `Score: ${score}`;
+
+  document.getElementById("topicLabel").textContent =
+    `Class ${selectedGrade} • ${q.topic}`;
+
+  document.getElementById("questionText").textContent = q.q;
+
+  document.getElementById("progressBar").style.width =
+    (questionIndex/quizQuestions.length*100)+"%";
+
+  document.getElementById("feedback").className = "feedback hidden";
+  document.getElementById("nextButton").classList.add("hidden");
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.options.forEach(option => {
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option;
+    button.onclick = () => checkAnswer(option,button);
+    options.appendChild(button);
+  });
+}
+
+// ======================================
+// 9. CHECK ANSWER
+// ======================================
+
+function checkAnswer(answer,button) {
+  if(answered) return;
+
+  answered = true;
+  sessionAttempted++;
+
+  const q = quizQuestions[questionIndex];
+  const feedback = document.getElementById("feedback");
+  const buttons = document.querySelectorAll(".option");
+
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    if(btn.textContent===q.answer) {
+      btn.classList.add("correct");
+    }
+  });
+
+  if(answer===q.answer) {
+    score++;
+    sessionCorrect++;
+    feedback.className = "feedback good";
+    feedback.innerHTML =
+      "<strong>✓ Correct! Excellent work!</strong><br>" +
+      q.explanation;
+  } else {
+    button.classList.add("wrong");
+    feedback.className = "feedback bad";
+    feedback.innerHTML =
+      "<strong>✗ Not quite. Correct answer: " +
+      q.answer + "</strong><br>" + q.explanation;
+  }
+
+  document.getElementById("liveScore").textContent =
+    `Score: ${score}`;
+
+  document.getElementById("nextButton").textContent =
+    questionIndex===quizQuestions.length-1
+    ? "Finish Quiz"
+    : "Next Question →";
+
+  document.getElementById("nextButton").classList.remove("hidden");
+}
+
+// ======================================
+// 10. NEXT QUESTION
+// ======================================
+
+document.getElementById("nextButton").onclick = () => {
+  questionIndex++;
+  showQuestion();
+};
+
+// ======================================
+// 11. TIMER
+// ======================================
+
+function startTimer() {
+  updateTimer();
+
+  timerInterval = setInterval(() => {
+    secondsLeft--;
+    updateTimer();
+
+    if(secondsLeft<=0) {
+      finishQuiz();
+    }
+  },1000);
+}
+
+function stopTimer() {
+  if(timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function updateTimer() {
+  const minutes = Math.floor(secondsLeft/60);
+  const seconds = secondsLeft%60;
+
+  document.getElementById("timer").textContent =
+    `⏱ ${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+}
+
+// ======================================
+// 12. FINISH QUIZ
+// ======================================
+
+function finishQuiz() {
+  if(document.getElementById("quizPanel").classList.contains("hidden")) {
+    return;
+  }
+
+  stopTimer();
+
+  const accuracy = quizQuestions.length
+    ? Math.round(score/quizQuestions.length*100)
+    : 0;
+
+  const total = quizQuestions.length;
+
+  saveHistory({
+    date:new Date().toLocaleDateString(),
+    grade:selectedGrade,
+    score:score,
+    total:total,
+    accuracy:accuracy
+  });
+
+  document.getElementById("quizPanel").classList.add("hidden");
+  document.getElementById("resultPanel").classList.remove("hidden");
+
+  document.getElementById("progressBar").style.width = "100%";
+  document.getElementById("resultScore").textContent =
+    `${score} / ${total}`;
+
+  document.getElementById("resultAccuracy").textContent =
+    `Accuracy: ${accuracy}%`;
+
+  let emoji = "💪";
+  let message = "Keep practising. Every question helps you improve!";
+
+  if(accuracy===100) {
+    emoji = "🏆";
+    message = "Perfect score! You are a Maths Champion!";
+  } else if(accuracy>=80) {
+    emoji = "🌟";
+    message = "Excellent performance! Keep it up!";
+  } else if(accuracy>=60) {
+    emoji = "👏";
+    message = "Good work! Practise a little more to improve.";
+  }
+
+  document.getElementById("resultEmoji").textContent = emoji;
+  document.getElementById("resultMessage").textContent = message;
+
+  renderHistory();
+  updateDashboard();
+}
+
+// ======================================
+// 13. PARENT PROGRESS DASHBOARD
+// ======================================
+
+function updateDashboard() {
+  const history = getHistory();
+
+  const attempted = history.reduce((sum,h)=>sum+h.total,0);
+  const correct = history.reduce((sum,h)=>sum+h.score,0);
+
+  const accuracy = attempted
+    ? Math.round(correct/attempted*100)
+    : 0;
+
+  document.getElementById("totalAttempted").textContent = attempted;
+  document.getElementById("totalCorrect").textContent = correct;
+  document.getElementById("accuracy").textContent = accuracy+"%";
+}
+
+function renderHistory() {
+  const container = document.getElementById("history");
+  const history = getHistory();
+
+  if(!history.length) {
+    container.textContent = "No practice sessions yet.";
+    return;
+  }
+
+  container.innerHTML = "";
+
+  history.slice(0,10).forEach(h => {
+    const row = document.createElement("div");
+    row.className = "history-row";
+
+    const left = document.createElement("span");
+    left.textContent = `Class ${h.grade} • ${h.date}`;
+
+    const right = document.createElement("strong");
+    right.textContent = `${h.score}/${h.total} (${h.accuracy}%)`;
+
+    row.append(left,right);
+    container.appendChild(row);
+  });
+}
+
+// ======================================
+// 14. BUTTON EVENTS
+// ======================================
+
+document.getElementById("startButton").onclick = startQuiz;
+
+document.getElementById("quitButton").onclick = () => {
+  if(confirm("Are you sure you want to end this quiz?")) {
+    finishQuiz();
+  }
+};
+
+document.getElementById("retryButton").onclick = startQuiz;
+
+document.getElementById("homeButton").onclick = () => {
+  document.getElementById("resultPanel").classList.add("hidden");
+  document.getElementById("practice").scrollIntoView({
+    behavior:"smooth"
+  });
+};
+
+document.getElementById("clearHistory").onclick = () => {
+  if(confirm("Clear all saved progress on this device?")) {
+    localStorage.removeItem("mathMasterHistory");
+    updateDashboard();
+    renderHistory();
+  }
+};
+
+// ======================================
+// 15. INITIALIZE
+// ======================================
+
+renderGrades();
+updateTopics();
+updateDashboard();
+renderHistory();
+
+</script>
+
+</body>
+</html>
